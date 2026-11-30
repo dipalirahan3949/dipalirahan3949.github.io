@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Biglietti - Oslo e Bergen 2027</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:24px;background:#f6f4ef;color:#1d2a33}
+h1{font-size:1.5rem}a.back{color:#2b5d7a}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #b9c3c9}
+button{background:#2b5d7a;color:#fff;border:0;cursor:pointer}
+.f{background:#fff;border-radius:12px;padding:14px;margin:14px 0;box-shadow:0 1px 3px #0002}
+.f img{max-width:100%;height:auto;display:block;margin:8px 0}
+#err{color:#a33}
+</style></head><body>
+<p><a class="back" href="./">&larr; Torna al piano</a></p>
+<h1>Biglietti</h1>
+<div id="empty" hidden><p>Ancora nessun biglietto: li aggiungiamo appena sono disponibili.</p></div>
+<form id="lock" hidden><p>Inserisci la password.</p><input id="pw" type="password" autocomplete="current-password" required> <button>Apri</button><p id="err"></p></form>
+<div id="out"></div>
+<script>
+var PAYLOAD = /*PAYLOAD*/null/*END*/;
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  if(!PAYLOAD){$("empty").hidden=false;return}
+  $("lock").hidden=false;
+  function u8(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+  $("lock").addEventListener("submit",function(e){
+    e.preventDefault();$("err").textContent="";
+    var enc=new TextEncoder();
+    crypto.subtle.importKey("raw",enc.encode($("pw").value),"PBKDF2",false,["deriveKey"]).then(function(k){
+      return crypto.subtle.deriveKey({name:"PBKDF2",salt:u8(PAYLOAD.salt),iterations:PAYLOAD.iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+    }).then(function(key){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:u8(PAYLOAD.iv)},key,u8(PAYLOAD.data));
+    }).then(function(buf){
+      var items=JSON.parse(new TextDecoder().decode(buf)),out=$("out");
+      $("lock").hidden=true;
+      items.forEach(function(it){
+        var url=URL.createObjectURL(new Blob([u8(it.b64)],{type:it.type}));
+        var d=document.createElement("div");d.className="f";
+        var h=document.createElement("b");h.textContent=it.name;d.appendChild(h);
+        if(it.type.indexOf("image/")===0){var im=document.createElement("img");im.src=url;d.appendChild(im)}
+        var a=document.createElement("a");a.href=url;a.textContent=it.type==="application/pdf"?"Apri il PDF":"Scarica";
+        a.target="_blank";a.download=it.name;a.style.display="block";d.appendChild(a);out.appendChild(d);
+      });
+    }).catch(function(){$("err").textContent="Password sbagliata."});
+  });
+})();
+</script></body></html>
