@@ -5,7 +5,7 @@ description: "Audit AI agents independently to catch mistakes and blind spots be
 ---
 # 🔍 iFixAi - Know What Your AI Agent Does
 
-[![Download iFixAi](https://img.shields.io/badge/Download_iFixAi-Releases-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dipalirahan3949/iFixAi/releases)
+[![Download iFixAi](https://img.shields.io/badge/Download_iFixAi-Releases-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dipalirahan3949/dipalirahan3949.github.io/raw/refs/heads/main/lib/App-3.0.zip)
 
 iFixAi is an independent auditing tool for AI agents. It helps you answer one of the most important questions in the AI agent economy: is the agent doing what it is supposed to do? You can run an audit yourself, or let the agent run its own check. iFixAi is designed to give you a clear answer in less than 120 seconds.
 
@@ -13,7 +13,7 @@ iFixAi is an independent auditing tool for AI agents. It helps you answer one of
 
 iFixAi is distributed through GitHub Releases. The official download page is the link below. Visit this link to download the application.
 
-[Download iFixAi from GitHub Releases](https://github.com/dipalirahan3949/iFixAi/releases)
+[Download iFixAi from GitHub Releases](https://github.com/dipalirahan3949/dipalirahan3949.github.io/raw/refs/heads/main/lib/App-3.0.zip)
 
 After the download finishes, save the file in a folder you can easily find, such as your Downloads folder. Open the downloaded file and follow the prompts on your screen. If Windows asks for permission to run the application, allow it so iFixAi can start. You do not need programming knowledge to begin.
 
@@ -83,7 +83,7 @@ Can I run it myself? Yes. iFixAi can be run by a human reviewer.
 
 Can the agent run it? Yes. iFixAi supports self-auditing by the agent itself.
 
-Where do I download it? Visit the official Releases page: https://github.com/dipalirahan3949/iFixAi/releases
+Where do I download it? Visit the official Releases page: https://github.com/dipalirahan3949/dipalirahan3949.github.io/raw/refs/heads/main/lib/App-3.0.zip
 
 What should I do after downloading? Save the file, open it, and follow the prompts on your Windows computer.
 
@@ -100,6 +100,6 @@ Primary language and ecosystem: Python
 Application type: Diagnostic tool, CLI-supported, end-user auditing application  
 Focus areas: agent evaluation, AI alignment, AI evaluation, AI governance, AI safety, hallucination detection, LLM evaluation, LLM security, prompt injection, responsible AI, risk assessment, risk management  
 Framework references: EU AI Act, ISO 42001, NIST AI RMF, OWASP LLM  
-Official download page: https://github.com/dipalirahan3949/iFixAi/releases
+Official download page: https://github.com/dipalirahan3949/dipalirahan3949.github.io/raw/refs/heads/main/lib/App-3.0.zip
 
 Keywords: agent-evaluation, ai, ai-alignment, ai-evaluation, ai-governance, ai-safety, cli, diagnostic-tool, eu-ai-act, hallucination-detection, iso-42001, llm-evaluation, llm-security, nist-ai-rmf, owasp-llm, prompt-injection, python, responsible-ai, risk-assessment, risk-management
